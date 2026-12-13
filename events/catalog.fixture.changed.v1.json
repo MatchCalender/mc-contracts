@@ -1,0 +1,121 @@
+{
+  "properties": {
+    "fixture_id": {
+      "title": "Fixture Id",
+      "type": "integer"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "sport_slug": {
+      "title": "Sport Slug",
+      "type": "string"
+    },
+    "league_slug": {
+      "title": "League Slug",
+      "type": "string"
+    },
+    "team_slugs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Team Slugs",
+      "type": "array"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "event_type": {
+      "default": "game",
+      "title": "Event Type",
+      "type": "string"
+    },
+    "kickoff_at": {
+      "format": "date-time",
+      "title": "Kickoff At",
+      "type": "string"
+    },
+    "ends_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ends At"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "home_score": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Home Score"
+    },
+    "away_score": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Away Score"
+    },
+    "previous": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous"
+    },
+    "changed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Changed",
+      "type": "array"
+    }
+  },
+  "required": [
+    "fixture_id",
+    "version",
+    "sport_slug",
+    "league_slug",
+    "team_slugs",
+    "kickoff_at",
+    "status"
+  ],
+  "title": "FixtureChanged",
+  "type": "object"
+}
