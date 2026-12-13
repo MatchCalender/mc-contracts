@@ -1,0 +1,18 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e python pytest
+      - run: pytest python
+      - run: python scripts/export_schemas.py
+      - name: Schemas in events/ must be up to date
+        run: test -z "$(git status --porcelain events/)"

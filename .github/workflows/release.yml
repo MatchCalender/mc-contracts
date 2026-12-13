@@ -1,0 +1,27 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install build pytest -e python
+      - run: pytest python
+      - name: The tag must match the package version
+        run: |
+          python - <<'EOF'
+          import os, tomllib
+          version = tomllib.load(open('python/pyproject.toml', 'rb'))['project']['version']
+          assert f'v{version}' == os.environ['GITHUB_REF_NAME'], (version, os.environ['GITHUB_REF_NAME'])
+          EOF
+      - run: python -m build python --outdir dist
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
